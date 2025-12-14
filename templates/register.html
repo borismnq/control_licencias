@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registrar Nueva Licencia</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --light-gray: #f8f9fa;
+            --border-color: #dee2e6;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+        
+        .header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .form-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .form-control {
+            width: 90%;
+            padding: 10px 15px;
+            font-size: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #218838;
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+            margin-right: 10px;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #1a7bb8;
+            transform: translateY(-1px);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+        }
+        
+        .alert-success {
+            color: #155724;
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+        }
+        
+        .alert-danger {
+            color: #721c24;
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-col {
+            flex: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav" style="display: flex; justify-content: center; gap: 8px; margin: 0 auto 20px; padding: 10px 0; width: 100%; max-width: 800px;">
+        <a href="/" style="text-decoration: none; padding: 8px 20px; border-radius: 6px; font-weight: 600; color: var(--secondary-color); background-color: rgba(52, 152, 219, 0.12);">
+            Búsqueda
+        </a>
+        <a href="/register" style="text-decoration: none; padding: 8px 20px; border-radius: 6px; font-weight: 600; color: #fff; background-color: var(--secondary-color);">
+            Registro
+        </a>
+        <a href="/upload" style="text-decoration: none; padding: 8px 20px; border-radius: 6px; font-weight: 600; color: var(--secondary-color); background-color: rgba(52, 152, 219, 0.12);">
+            Cargar CSV
+        </a>
+    </nav>
+    <header class="header">
+        <h1>Registrar Nueva Licencia</h1>
+    </header>
+    
+    <div class="form-container">
+        {% if message %}
+        <div class="alert alert-{{ 'success' if message.type == 'success' else 'danger' }}">
+            {{ message.text }}
+        </div>
+        {% endif %}
+        
+        <form id="registerForm" action="/register" method="post">
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="dni">DNI *</label>
+                        <input type="text" class="form-control" id="dni" name="dni" required
+                               value="{{ form_data.dni if form_data }}">
+                    </div>
+                </div>
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="exp">Expediente *</label>
+                        <input type="text" class="form-control" id="exp" name="exp" required
+                               value="{{ form_data.exp if form_data }}">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="start">Fecha de Inicio *</label>
+                        <input type="date" class="form-control" id="start" name="start" required
+                               value="{{ form_data.start if form_data }}">
+                    </div>
+                </div>
+                <div class="form-col">
+                    <div class="form-group">
+                        <label for="end">Fecha de Fin *</label>
+                        <input type="date" class="form-control" id="end" name="end" required
+                               value="{{ form_data.end if form_data }}">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="license_type">Tipo de Licencia *</label>
+                <select class="form-control" id="license_type" name="license_type" required>
+                    <option value="">Seleccione un tipo de licencia</option>
+                    <option value="ENFERMEDAD" {% if form_data and form_data.license_type == 'ENFERMEDAD' %}selected{% endif %}>ENFERMEDAD</option>
+                    <option value="MATERNIDAD" {% if form_data and form_data.license_type == 'MATERNIDAD' %}selected{% endif %}>MATERNIDAD</option>
+                </select>
+            </div>
+            
+            <div class="form-actions">
+                <div>
+                    <button type="button" class="btn btn-secondary" onclick="clearForm()">Limpiar Formulario</button>
+                </div>
+                <button type="submit" class="btn btn-primary">Registrar Licencia</button>
+            </div>
+        </form>
+    </div>
+    
+    <script>
+        function clearForm() {
+            document.getElementById('registerForm').reset();
+        }
+        
+        // Format dates for display
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('start').setAttribute('min', today);
+            document.getElementById('end').setAttribute('min', today);
+            
+            // Update end date min when start date changes
+            document.getElementById('start').addEventListener('change', function() {
+                document.getElementById('end').setAttribute('min', this.value);
+            });
+        });
+    </script>
+</body>
+</html>
